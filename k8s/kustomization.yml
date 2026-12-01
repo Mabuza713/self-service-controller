@@ -11,4 +11,4 @@ labels:
 
 images:
     - name: ghcr.io/mabuza713/self-service-controller
-      newTag: latest
+      newTag: 7a10118b46e3fed68029eec6ccbb8599300b461d
