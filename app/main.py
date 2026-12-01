@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import HTTPException
 from pydantic import BaseModel
 
 app = FastAPI(title="Homelab Phone-Home Controller")
@@ -71,3 +72,13 @@ async def prometheus_targets():
 @app.get("/health")
 async def healthz():
     return {"status": "ok"}
+
+
+@app.delete("/hosts/{hostname}")
+async def delete_host(hostname: str):
+    hosts = load_hosts()
+    if hostname not in hosts:
+        raise HTTPException(status_code=404, detail="host not found")
+    del hosts[hostname]
+    save_hosts(hosts)
+    return {"status": "deleted", "hostname": hostname}

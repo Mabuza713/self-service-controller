@@ -42,3 +42,16 @@ def test_healthz():
     res = client.get("/health")
     assert res.status_code == 200
     assert res.json() == {"status": "ok"}
+
+
+def test_delete_host(tmp_path, monkeypatch):
+    monkeypatch.setattr(main_module, "DATA_FILE", tmp_path / "hosts.json")
+
+    client.post("/phone-home", json={"hostname": "to-delete", "ip": "10.0.0.1"})
+
+    res = client.delete("/hosts/to-delete")
+    assert res.status_code == 200
+    assert "to-delete" not in client.get("/hosts").json()
+
+    res = client.delete("/hosts/to-delete")
+    assert res.status_code == 404
