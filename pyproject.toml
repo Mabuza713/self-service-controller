@@ -1,0 +1,13 @@
+[project]
+name = "self-service-controller"
+version = "0.1.0"
+description = "Homelab zero-touch phonehome and selfservice controller"
+authors = [{ name = "Mabuza713", email = "uxbeix@gmail.com" }]
+requires-python = ">=3.13"
+dependencies = ["fastapi>=0.165.0", "uvicorn[standard]>=0.55.0"]
+
+[dependency-groups]
+dev = ["httpx>=0.29.0", "pytest>=9.2.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

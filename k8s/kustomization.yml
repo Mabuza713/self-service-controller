@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+    - manifest.yml
+
+labels:
+    - pairs:
+          app.kubernetes.io/name: phone-home
+      includeSelectors: false
+
+images:
+    - name: ghcr.io/mabuza713/self-service-controller
+      newTag: latest
