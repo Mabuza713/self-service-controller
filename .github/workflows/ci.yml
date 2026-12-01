@@ -45,3 +45,21 @@ jobs:
                       ${{ env.IMAGE }}:latest
                   cache-from: type=gha
                   cache-to: type=gha,mode=max
+    bump-tag:
+        needs: build
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@v5
+
+            - name: Set image tag to this commit
+              working-directory: k8s
+              run: kustomize edit set image ${{ env.IMAGE }}:${{ github.sha }}
+
+            - name: Commit and push
+              run: |
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git commit -am "Deploy ${{ github.sha }}"
+                  git push
